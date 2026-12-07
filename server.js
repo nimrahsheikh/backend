@@ -37,20 +37,20 @@ let studendata = [
     name: "laiba",
     age: 23,
     year: 2003,
-    id: 0
+    id: 1
   },
   {
     name: "nimra",
     age: 21,
     year: 2005,
-    id: 1
+    id: 2
 
   },
   {
     name: "fatima",
     age: 22,
     year: 2004,
-    id: 2
+    id: 3
   }
 
 
@@ -95,25 +95,49 @@ app.get('/data', (req, res) => {
   res.json(obj)
 })
 
-app.get('/student/:id', (req, res) => {
+// app.get('/student/:id', (req, res) => {
 
-  let data1 = req.params.id
-  for (let i = 0; i < studendata.length; i++) {
-    // console.log(studendata[i].id);
-    let id = studendata[i].id
-    if (id ==data1 ) {
-      res.json(studendata)
-        // res.json(studendata[i])
+//   let data1 = req.params.id
+//   for (let i = 0; i < studendata.length; i++) {
+//     // console.log(studendata[i].id);
+//     let id = studendata[i].id
+//     if (id ==data1 ) {
+//       res.json(studendata)
+//         // res.json(studendata[i])
     
 
-    }
-    else {
-      res.send(" not done")
+//     }
+//     else {
+//       res.send(" not done")
 
-    }
-  }
+//     }
+//   }
+// })
+  // url parameters 
+app.get('/students/:name',(req,res)=>{
+  let paramsName = req.params.name
+  let std = studendata.find((s)=>{
+
+    return s.name === paramsName
+  })
+    return res.json(std)
+})
+app.get('/students/:id',(req,res)=>{
+  let paramsId = Number(req.params.id)
+  let std = studendata.find((s)=>{
+
+    return s.id === paramsId
+  })
+    return res.json(std)
 })
 
+  // create.route
+app.post('/createstudentdata',(req,res)=>{
+
+studendata.push(req.body)
+res.json(studendata)
+
+})
 
 
 
