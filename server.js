@@ -31,6 +31,25 @@
 //    year : 2002
 //  }
 
+
+
+
+
+
+
+
+
+
+
+
+
+// practice 
+
+import express from 'express';
+const app = express()
+const port = 3000
+app.use(express.json())
+
 let studendata = [
 
   {
@@ -53,23 +72,9 @@ let studendata = [
     id: 3
   }
 
-
 ]
 
 
-
-
-
-
-
-
-
-
-// practice 
-
-import express from 'express';
-const app = express()
-const port = 3000
 
 app.get('/', (req, res) => {
   res.send("hello")
@@ -92,46 +97,49 @@ app.get('/data/:name', (req, res) => {
 app.get('/data', (req, res) => {
 
   let data = req.params.data
-  res.json(obj)
+  res.json(data)
 })
 
-// app.get('/student/:id', (req, res) => {
+app.get('/student/:id', (req, res) => {
 
-//   let data1 = req.params.id
-//   for (let i = 0; i < studendata.length; i++) {
-//     // console.log(studendata[i].id);
-//     let id = studendata[i].id
-//     if (id ==data1 ) {
-//       res.json(studendata)
-//         // res.json(studendata[i])
+  let data1 = req.params.id
+  for (let i = 0; i < studendata.length; i++) {
+    // console.log(studendata[i].id);
+    let id = studendata[i].id
+    if (id ==data1 ) {
+      res.json(studendata)
+        // res.json(studendata[i])
     
 
-//     }
-//     else {
-//       res.send(" not done")
+    }
+    else {
+      res.send(" not done")
 
-//     }
-//   }
-// })
+    }
+  }
+})
   // url parameters 
-app.get('/students/:name',(req,res)=>{
-  let paramsName = req.params.name
-  let std = studendata.find((s)=>{
+  // ise se specific name call hogi tw data ajyega (mtlb user name dalega tw data ajyega oska )
+// app.get('/students/:name',(req,res)=>{
+//   let paramsName = req.params.name
+//   let std = studendata.find((s)=>{
+//     return s.name === paramsName
+//   })
+//     return res.json(std)
+// })
 
-    return s.name === paramsName
-  })
-    return res.json(std)
-})
-app.get('/students/:id',(req,res)=>{
+    //  ise se specific id call hogi tw data ajyega (mtlb user id dalega tw data ajyega oska )
+app.get('/studentsd/:id',(req,res)=>{
   let paramsId = Number(req.params.id)
-  let std = studendata.find((s)=>{
-
-    return s.id === paramsId
+  let std = studendata.find(function(s){
+     return s.id === paramsId
   })
-    return res.json(std)
+    return res.json(std) 
 })
 
-  // create.route
+
+
+  
 app.post('/createstudentdata',(req,res)=>{
 
 studendata.push(req.body)
@@ -139,6 +147,45 @@ res.json(studendata)
 
 })
 
+app.put("/studentdataupdate/:id",(req,res)=>{
+  let updateId = Number(req.params.id)
+  let std = studendata.find(function(s){
+     return s.id === updateId
+  })
+
+    std.id = req.body.id
+    std.name = req.body.name
+     std.age = req.body.age
+     std.year = req.body.year
+
+
+
+return res.json( studendata)
+})
+
+
+
+app.patch("/studentdataupdate2/:id",(req,res)=>{
+  let updateId = Number(req.params.id)
+  let std = studendata.find(function(s){
+     return s.id === updateId
+  })
+
+  
+
+Object.assign(std,req.body)
+ res.json(std)
+})
+
+
+
+app.delete("/studentdatadelete/:id",(req,res)=>{
+  let deleteId = Number(req.params.id)
+  studendata = studendata.filter(function(s){
+     return s.id !== deleteId
+  })
+ res.json(studendata)
+})
 
 
 
